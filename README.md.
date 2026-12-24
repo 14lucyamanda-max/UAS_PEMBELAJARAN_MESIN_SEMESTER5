@@ -1,0 +1,32 @@
+# Prediksi Risiko Akademik Mahasiswa 3 Kelas (Graduate, Enrolled, Dropout) — Proyek P14/P15 & UAS
+
+- **Penyusun:** Lucy Amanda (241730014, Kelas 5 INF A)
+- **GitHub:** https://github.com/14lucyamanda-max
+- **Arsip Pengumpulan:** `241730014_Lucy Amanda_P15_TugasML.ipynb` (disertai berkas presentasi & peer review)
+
+## 1. Ringkasan Proyek & Keputusan yang Dibantu
+Proyek ini membangun alur klasifikasi 3 kelas (`Graduate`, `Enrolled`, `Dropout`) untuk skrining awal risiko akademik mahasiswa setelah semester 2 (unit analisis: per mahasiswa, `n = 4.424`). Hasil prediksi ditujukan sebagai alat bantu *human-in-the-loop* bagi dosen wali, bukan keputusan otomatis.
+
+## 2. Sumber Data & Lisensi
+- **Dataset:** *Predict Students' Dropout and Academic Success* (UCI Machine Learning Repository, UCI ID 697).
+- **Cakupan:** 4.424 baris × 37 kolom (36 fitur akademik, demografi, keuangan, dan ekonomi makro).
+- **Catatan Privasi & Keamanan:** Tidak menyertakan data pribadi sensitif, token, kata sandi, maupun kredensial.
+
+## 3. Struktur Folder
+Pastikan struktur folder berikut terjaga saat mengekstrak atau mengemas repositori:
+- `data/raw/` — berkas dataset mentah resmi dari UCI ID 697 (tidak diubah langsung saat pemodelan).
+- `docs/` — berkas presentasi (`241730014_Lucy Amanda_Presentasi_P15.pdf`) dan peer review (`241730014_Lucy Amanda_PeerReview_P15.pdf`).
+- `notebooks/` — notebook utama (`241730014_Lucy Amanda_P15_TugasML.ipynb`) yang sudah di-restart & run-all.
+- `outputs/` — ringkasan metrik, tabel evaluasi, dan visualisasi (performa per kelas, *permutation importance*, analisis kesalahan).
+- `src/` — skrip modular (bila dipisah dari notebook) untuk pelatihan, validasi, dan evaluasi.
+- `README.md`, `requirements.txt`, `model_card.md` — dokumentasi reproduksibilitas dan kartu model.
+
+## 4. Lingkungan & Reproduksibilitas (`SEED = 42`)
+- **Partisi & Validasi:** *Stratified split* 80/20 (`SEED = 42`, data uji `n = 885`) dan *5-fold cross-validation*.
+- **Model Acuan:** Baseline `Dummy (Most Frequent)` (CV F1-weighted `0,3325 ± 0,0007`) vs `HistGradientBoosting` hasil *tuning* (CV F1-weighted `0,7694`; uji `n = 885`: akurasi `0,7706`, F1-weighted `0,7635`, F1-macro `0,7046`).
+- **Catatan Audit Saat Ini:** `cat_cols = 0` pada alur awal (belum memakai `OneHotEncoder` eksplisit) dan nilai negatif ekonomi makro dibiarkan apa adanya; lihat `model_card.md` untuk batas interpretasi.
+
+Pasang dependensi dari `requirements.txt` sebelum menjalankan kode:
+
+```bash
+python -m pip install -r requirements.txt
